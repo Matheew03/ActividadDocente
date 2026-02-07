@@ -1,32 +1,19 @@
+interface Alumno {
+    nombre: string;
+    edad: number;
+    calificacion: number;
+}
+
 export const Promedio = () => {
 
-    const alumnos = [
-        {
-            nombre: "Viviana",
-            edad: 19,
-            calificacion: 10
-        },
-        {
-            nombre: "Wendy",
-            edad: 20,
-            calificacion: 8
-        },
-        {
-            nombre: "Gerson",
-            edad: 18,
-            calificacion: 9
-        }
+    const alumnos: Alumno[] = [
+        { nombre: "Viviana", edad: 19, calificacion: 10 },
+        { nombre: "Wendy", edad: 20, calificacion: 8 },
+        { nombre: "Gerson", edad: 18, calificacion: 9 }
     ];
 
-    const calculoPromedio = (): number => {
-        let suma = 0;
-
-        for (let i = 0; i < alumnos.length; i++) {
-            suma = suma + alumnos[i].calificacion;
-        }
-
-        return suma / alumnos.length;
-    };
+    const calculoPromedio = (): number =>
+        alumnos.reduce((suma, alumno) => suma + alumno.calificacion, 0) / alumnos.length;
 
     return (
         <div className="card mt-3 shadow-sm">

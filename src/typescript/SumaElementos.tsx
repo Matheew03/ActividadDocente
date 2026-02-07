@@ -2,15 +2,8 @@ export const SumaElementos = () => {
 
     const numeros: number[] = [1, 2, 3, 4, 5];
 
-    const sumaElementos = (arreglo: number[]): number => {
-        let suma = 0;
-
-        for (let i = 0; i < arreglo.length; i++) {
-            suma = suma + arreglo[i];
-        }
-
-        return suma;
-    }
+    const sumaElementos = (arreglo: number[]): number =>
+        arreglo.reduce((suma, numero) => suma + numero, 0);
 
     return (
         <div className="card mt-3 shadow-sm">
